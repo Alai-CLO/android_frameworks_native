@@ -172,6 +172,7 @@ void BlurFilter::drawBlurRegion(SkCanvas* canvas, const SkRRect& effectRegion,
 
     SkPaint paint;
     paint.setAlphaf(blurAlpha);
+    paint.setDither(true);
 
     SkSamplingOptions linearSampling(SkFilterMode::kLinear, SkMipmapMode::kNone);
     const bool useLiquidGlass = std::isfinite(refraction) && refraction > 0.0f &&
