@@ -263,8 +263,10 @@ sk_sp<SkImage> KawaseBlurDualFilterV2::generateTemporaryImage(SkiaGpuContext* co
         }
     } else {
         for (int i = 0; i < kMaxSurfaces; i++) {
-            surfaces[i] = preallocatedTexturesRef[i]->getOrCreateSurface(display.outputDataspace);
-            imageInfos[i] = makeImageInfo(kScales[i]);
+            surfaces[i] = filterPasses >= i
+                    ? preallocatedTexturesRef[i]->getOrCreateSurface(display.outputDataspace)
+                    : nullptr;
+            imageInfos[i] = surfaces[i] != nullptr ? makeImageInfo(kScales[i]) : SkImageInfo();
         }
     }
 
