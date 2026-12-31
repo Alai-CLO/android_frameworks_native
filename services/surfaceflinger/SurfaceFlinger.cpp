@@ -1683,6 +1683,15 @@ bool SurfaceFlinger::finalizeDisplayModeChange(PhysicalDisplayId displayId) {
         }
     }
 
+    const Fps pacesetterRefreshRate = displayId == mScheduler->getPacesetterDisplayId()
+            ? pendingMode.fps
+            : mScheduler->getPacesetterRefreshRate();
+    for (const auto& [_, display] : mDisplays) {
+        if (display->isVirtual()) {
+            display->adjustRefreshRate(pacesetterRefreshRate);
+        }
+    }
+
     return true;
 }
 
